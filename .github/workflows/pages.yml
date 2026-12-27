@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - index.html
+      - reference/video/designed-by-apple-intention-1080p.mp4
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -19,7 +20,7 @@ concurrency:
 
 jobs:
   deploy:
-    name: Publish the single HTML page
+    name: Publish page and comparison video
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -30,8 +31,9 @@ jobs:
 
       - name: Prepare static site
         run: |
-          mkdir -p _site
+          mkdir -p _site/reference/video
           cp index.html _site/index.html
+          cp reference/video/designed-by-apple-intention-1080p.mp4 _site/reference/video/
           touch _site/.nojekyll
 
       - name: Configure GitHub Pages
